@@ -4,7 +4,7 @@
 
 No LSPosed is needed, and nothing in Kodi's APK is changed (`org.xbmc.kodi.fel` is intentionally left untouched because it already includes built-in `CAndroidFEL`). Turn the module off or remove it and Kodi is stock again.
 
-Adapted from kushmint's `onn_stremio_fel` and the Cube 3 Stremio module (`cube3_stremio_fel`), adding Kodi's unset-profile (`profile == -1`) HEVC DV probing path alongside OpenMAX (`OMX.amlogic.*`) and Codec2 (`c2.amlogic.*`) support, Android 9 `native_setup` 3-arg ABI probing, `video/hevc` P7/P8 fallback upgrade with rollback protection, and `code_cache` library loading fallback for FireOS SELinux policies.
+Adapted from [kushmint](https://www.reddit.com/user/kushmint/)'s `onn_stremio_fel` and the Cube 3 Stremio module (`cube3_stremio_fel`), using the Fire TV Cube 3 `dvfel.ko` kernel interface and `libdvfelplay` work from [signde/firetv-passthrough](https://github.com/signde/firetv-passthrough) (and [signde/xbmc](https://github.com/signde/xbmc)), adding Kodi's unset-profile (`profile == -1`) HEVC DV probing path alongside OpenMAX (`OMX.amlogic.*`) and Codec2 (`c2.amlogic.*`) support, Android 9 `native_setup` 3-arg ABI probing, `video/hevc` P7/P8 fallback upgrade with rollback protection, and `code_cache` library loading fallback for FireOS SELinux policies.
 
 ## What you need
 
@@ -71,6 +71,11 @@ Needs Android NDK (auto-detected from `$NDK`, `$ANDROID_NDK_HOME`, `$ANDROID_NDK
 ```
 
 When a C++17 host compiler (`g++` or `clang++`) is in `PATH`, `build.sh` compiles and runs `tests/codec_policy_test.cpp` before building the NDK binaries (`zygisk/armeabi-v7a.so` and `zygisk/arm64-v8a.so`).
+
+## Credits
+
+- **[kushmint](https://www.reddit.com/user/kushmint/)** for the original Zygisk `MediaCodec` hook modules (`ONN4k-StremioPatchModule` / `ONN4k-SynclerPatchModule`).
+- **[signde/firetv-passthrough](https://github.com/signde/firetv-passthrough)** for the Fire TV Cube 3 `dvfel.ko` kernel helper, `/dev/dvfel` interface, `libdvfelplay` integration, and [signde/xbmc](https://github.com/signde/xbmc) Kodi FEL reference.
 
 ## License
 
