@@ -1,0 +1,6 @@
+id=cube3_kodi_fel
+name=Fire TV Cube 3 Kodi DV FEL
+version=2026.12.18.1
+versionCode=2026121801
+author=kushmint, daivietpda
+description=Dolby Vision profile 7 FEL in stock Kodi 22 (org.xbmc.kodi) on Fire TV Cube 3 (needs Zygisk and active dvfel.ko). Disable Dolby Vision compatibility mode in Kodi.
